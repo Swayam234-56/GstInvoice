@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GST Invoice Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--b:#111;--m:#555;--f:#999;--l:#e0e0e0;--bg:#f5f5f5;--w:#fff}
+body{font:14px/1.5 Inter,sans-serif;background:var(--bg);color:var(--b)}
+nav{background:var(--b);position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:48px}
+.brand{font-size:.9rem;font-weight:800;color:#fff;cursor:pointer;letter-spacing:-.2px}
+.brand span{font-weight:400;opacity:.4;font-size:.75rem;margin-left:6px}
+.nav-links{display:flex;gap:1.8rem}
+.nav-links a{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.4);cursor:pointer;padding:4px 0;border-bottom:2px solid transparent;transition:.15s}
+.nav-links a:hover,.nav-links a.active{color:#fff;border-color:#fff}
+main{max-width:920px;margin:auto;padding:2rem 1.5rem 4rem}
+.page{display:none}.page.active{display:block}
+.hero{padding:3rem 0 2.5rem;border-bottom:1px solid var(--l);margin-bottom:2rem}
+.hero h1{font-size:2.6rem;font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:.6rem}
+.hero p{color:var(--m);font-size:.88rem;margin-bottom:1.5rem}
+.row{display:flex;align-items:center;gap:8px}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--l);border:1px solid var(--l)}
+.feat{background:var(--w);padding:1.2rem;font-size:.76rem}
+.feat b{display:block;margin:.3rem 0 .2rem;font-size:.82rem}
+.feat p{color:var(--m);line-height:1.4}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.2rem;padding-bottom:.9rem;border-bottom:1px solid var(--l)}
+.ph h2{font-size:1.1rem;font-weight:800;letter-spacing:-.3px}
+.ph .sub{font-size:.76rem;color:var(--f);margin-top:2px}
+.inv{background:var(--w);border:1px solid var(--l)}
+.inv-h{background:var(--b);padding:1.2rem 1.8rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.inv-h .t{color:#fff;font-size:.9rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;display:block;margin-bottom:3px}
+.inv-h .s{font-size:.68rem;color:rgba(255,255,255,.4)}
+.inv-h-r{display:flex;gap:10px;align-items:flex-end}
+.inv-hf{display:flex;flex-direction:column}
+.inv-hf label{font-size:.6rem;color:rgba(255,255,255,.45);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.inv-h input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font:inherit;font-size:.82rem;padding:5px 8px;border-radius:3px}
+.inv-h input:focus{outline:none;border-color:rgba(255,255,255,.5)}
+.inv-h input::placeholder{color:rgba(255,255,255,.25)}
+.inv-b{padding:1.8rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.2rem}
+.plbl{font-size:.62rem;font-weight:700;letter-spacing:1.8px;color:var(--f);text-transform:uppercase;margin-bottom:.5rem;padding-bottom:.35rem;border-bottom:1px solid var(--l);display:block}
+input,textarea,select{width:100%;padding:6px 9px;border:1px solid var(--l);border-radius:3px;font:inherit;font-size:.83rem;color:var(--b);background:var(--w);margin-bottom:6px;transition:border-color .12s;-webkit-appearance:none}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--b)}
+textarea{resize:vertical}
+.fr{display:flex;gap:6px}.fr input,.fr select{margin-bottom:0}
+.fr+.fr,.fr+input,.fr+select{margin-top:6px}
+.ni{font-weight:700!important;font-size:.93rem!important}
+.cfg{display:flex;align-items:center;gap:10px;padding:8px 11px;margin-bottom:1rem;background:var(--bg);border:1px solid var(--l)}
+.cfg label{font-size:.76rem;font-weight:600;color:var(--m);white-space:nowrap}
+.cfg select{width:auto;margin:0;font-size:.79rem}
+.slbl{font-size:.63rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--f);margin-bottom:.5rem;display:flex;align-items:center;gap:8px}
+.slbl::after{content:'';flex:1;height:1px;background:var(--l)}
+.tw{overflow-x:auto}
+#it{width:100%;border-collapse:collapse;margin-bottom:.7rem;min-width:580px}
+#it th{text-align:left;padding:7px 8px;font-size:.62rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--f);border-bottom:2px solid var(--b);background:var(--bg);white-space:nowrap}
+#it td{padding:4px 6px;border-bottom:1px solid var(--l);vertical-align:middle}
+#it td input,#it td select{margin:0;padding:4px 6px;font-size:.81rem}
+#it tr:hover td{background:var(--bg)}
+.sr{color:var(--f);font-size:.76rem;width:26px;text-align:center}
+.la{font-weight:600}
+.db{background:none;border:none;color:var(--l);cursor:pointer;font-size:.88rem;padding:2px 5px;border-radius:2px;transition:.12s}
+.db:hover{color:#b00;background:#fff0f0}
+.gs{width:100%;border-collapse:collapse;font-size:.81rem;margin-bottom:1rem}
+.gs th{background:var(--b);color:rgba(255,255,255,.8);font-size:.62rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:6px 9px;text-align:right}
+.gs th:first-child{text-align:left}
+.gs td{padding:5px 9px;border-bottom:1px solid var(--l);text-align:right}
+.gs td:first-child{text-align:left}
+.gs tfoot td{font-weight:700;background:var(--bg);border-top:2px solid var(--b)}
+.ta{display:flex;justify-content:flex-end;margin-top:.8rem}
+.tb{width:270px}
+.tr{display:flex;justify-content:space-between;padding:4px 0;font-size:.87rem;color:var(--m)}
+.tr.g{border-top:2px solid var(--b);margin-top:5px;padding-top:8px;font-weight:800;font-size:1rem;color:var(--b)}
+#words{font-size:.7rem;color:var(--f);font-style:italic;margin-top:4px;text-align:right}
+.inv-ft{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--l)}
+.fsh4{font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--f);margin-bottom:.45rem}
+.fsp{font-size:.74rem;color:var(--m);line-height:1.6}
+.br{display:flex;gap:6px;margin-bottom:5px}.br input{margin:0;flex:1;font-size:.8rem}
+.sig{min-height:65px;border:1px dashed var(--l);display:flex;align-items:flex-end;justify-content:center;padding:.5rem;background:var(--bg);border-radius:2px;margin-bottom:.35rem}
+.sig span,.sig-b small{font-size:.7rem;color:var(--f)}
+.sig-b small{display:block;text-align:center}
+.ab{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem}
+.ht{display:flex;gap:8px;margin-bottom:1rem}.ht input{margin:0;max-width:230px}
+.hi-t{width:100%;border-collapse:collapse;background:var(--w);border:1px solid var(--l)}
+.hi-t th{background:var(--b);color:rgba(255,255,255,.75);font-size:.62rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:9px 13px;text-align:left}
+.hi-t td{padding:9px 13px;border-bottom:1px solid var(--l);font-size:.84rem;vertical-align:middle}
+.hi-t tr:last-child td{border-bottom:none}
+.hi-t tr:hover td{background:var(--bg)}
+.ha{font-weight:700}.hn{font-weight:700;font-size:.87rem}
+.hd{background:none;border:none;color:var(--f);font-size:.79rem;cursor:pointer;padding:2px 7px;border-radius:2px;transition:.12s}
+.hd:hover{color:#b00;background:#fff0f0}
+.btn{padding:6px 14px;border:1px solid var(--l);border-radius:3px;background:var(--w);color:var(--b);font:inherit;font-size:.81rem;font-weight:600;cursor:pointer;transition:.12s;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{background:var(--bg);border-color:var(--m)}
+.btn.s{background:var(--b);color:#fff;border-color:var(--b)}.btn.s:hover{background:#2a2a2a}
+.btn.sm{padding:4px 11px;font-size:.77rem}
+.toast{position:fixed;bottom:1.4rem;right:1.4rem;background:var(--b);color:#fff;padding:9px 16px;font-size:.81rem;font:inherit;z-index:9999;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none;border-radius:3px}
+.toast.show{opacity:1;transform:none}
+@media print{
+  .no-print,nav{display:none!important}
+  main{max-width:100%;padding:0}
+  .inv{border:none}
+  .page{display:none!important}
+  #page-generator{display:block!important}
+  input,textarea,select{border:none!important;padding:0!important;background:transparent!important;-webkit-appearance:none;box-shadow:none!important}
+  .inv-h{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#111!important}
+  .gs th{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#1a1a1a!important;color:rgba(255,255,255,.8)!important}
+  #it th{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#f5f5f5!important}
+  .cfg{display:none!important}
+  .inv-b{padding:1.4rem 1.8rem}
+}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<nav>
+  <span class="brand" onclick="go('home')">GSTInvoice<span>TOOL</span></span>
+  <div class="nav-links">
+    <a id="link-home" class="active" onclick="go('home')">Home</a>
+    <a id="link-generator" onclick="go('generator')">New Invoice</a>
+    <a id="link-history" onclick="go('history')">History</a>
+  </div>
+</nav>
+<main>
+
+<section id="page-home" class="page active">
+  <div class="hero">
+    <h1>GST Invoice<br>Management Tool.</h1>
+    <p>Fast, private, browser-only. No servers, no sign-up — all data stays on your device.</p>
+    <div class="row">
+      <button class="btn s" onclick="go('generator')">+ New Invoice</button>
+      <button class="btn" onclick="go('history')">View History</button>
+    </div>
+  </div>
+  <div class="feat-grid">
+    <div class="feat">🛡️<b>100% Private</b><p>Data stored only on your device.</p></div>
+    <div class="feat">⚡<b>Auto GST</b><p>CGST/SGST or IGST auto-detected by state.</p></div>
+    <div class="feat">📊<b>GST Summary</b><p>Rate-wise tax breakup as per GST rules.</p></div>
+    <div class="feat">🏦<b>Bank Details</b><p>Bank info printed on every invoice.</p></div>
+    <div class="feat">🖨️<b>Print Ready</b><p>Clean A4 layout, PDF-ready output.</p></div>
+    <div class="feat">📁<b>History</b><p>All invoices saved locally with search.</p></div>
+  </div>
+</section>
+
+<section id="page-generator" class="page">
+  <div class="ph no-print">
+    <div><h2>New Invoice</h2><p class="sub">Fill in the details and print / save as PDF</p></div>
+    <div class="row">
+      <button class="btn sm" onclick="loadBiz()">Load My Info</button>
+      <button class="btn sm" onclick="resetForm()">Clear</button>
+    </div>
+  </div>
+  <div class="inv">
+    <div class="inv-h">
+      <div><span class="t">Tax Invoice</span><span class="s">GST Invoice Management Tool</span></div>
+      <div class="inv-h-r">
+        <div class="inv-hf"><label>Invoice No.</label><input id="invNum" placeholder="INV-001" style="width:125px"></div>
+        <div class="inv-hf"><label>Invoice Date</label><input id="invDate" type="date" style="width:140px"></div>
+      </div>
+    </div>
+    <div class="inv-b">
+      <div class="two-col">
+        <div>
+          <span class="plbl">Supplier Details</span>
+          <input id="sName" placeholder="Business / Firm Name" class="ni" oninput="syncSig()">
+          <textarea id="sAddr" placeholder="Address, City, PIN Code" rows="2"></textarea>
+          <div class="fr"><select id="sState" onchange="autoTax()"><option value="">State</option></select><input id="sGST" placeholder="GSTIN"></div>
+        </div>
+        <div>
+          <span class="plbl">Bill To — Buyer</span>
+          <input id="bName" placeholder="Client / Company Name" class="ni">
+          <textarea id="bAddr" placeholder="Billing Address, City, PIN" rows="2"></textarea>
+          <div class="fr"><select id="bState" onchange="autoTax()"><option value="">State</option></select><input id="bGST" placeholder="Client GSTIN"></div>
+        </div>
+      </div>
+      <div class="cfg no-print">
+        <label>Supply Type</label>
+        <select id="taxType" onchange="calc()">
+          <option value="intra">Intra-State (CGST + SGST)</option>
+          <option value="inter">Inter-State (IGST)</option>
+        </select>
+      </div>
+      <div class="slbl">Line Items</div>
+      <div class="tw">
+        <table id="it">
+          <thead><tr><th>#</th><th>Description</th><th>HSN/SAC</th><th>Qty</th><th>Rate (₹)</th><th>GST %</th><th>Amount (₹)</th><th class="no-print"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <button class="btn sm no-print" onclick="addRow()" style="margin-bottom:1.2rem">+ Add Item</button>
+      <div class="slbl">GST Summary</div>
+      <table class="gs" id="gst-summary-table"></table>
+      <div class="ta"><div class="tb">
+        <div class="tr"><span>Taxable Amount</span><span id="taxable">₹0.00</span></div>
+        <div id="tax-rows"></div>
+        <div class="tr g"><span>Grand Total</span><span id="grand">₹0.00</span></div>
+        <p id="words"></p>
+      </div></div>
+      <div class="inv-ft">
+        <div>
+          <div style="margin-bottom:1rem">
+            <p class="fsh4">Bank Details</p>
+            <div class="br"><input id="bankName" placeholder="Bank Name"></div>
+            <div class="br"><input id="bankAcc" placeholder="Account Number"><input id="bankIFSC" placeholder="IFSC Code"></div>
+            <div class="br"><input id="bankBranch" placeholder="Branch"><input id="bankType" placeholder="A/C Type"></div>
+          </div>
+          <p class="fsh4">Declaration</p>
+          <p class="fsp">We declare that this invoice shows the actual price of the goods / services described and that all particulars are true and correct.</p>
+        </div>
+        <div class="sig-b">
+          <p class="fsh4">For <span id="sigName">Supplier</span></p>
+          <div class="sig"><span>Authorised Signatory</span></div>
+          <small>Signature &amp; Stamp</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ab no-print">
+    <button class="btn sm" onclick="saveBiz()">Save Business Info</button>
+    <button class="btn sm s" onclick="saveAndPrint()">🖨 Save &amp; Print PDF</button>
+  </div>
+</section>
+
+<section id="page-history" class="page">
+  <div class="ph">
+    <div><h2>Invoice History</h2><p class="sub">All saved invoices stored locally on your device</p></div>
+    <button class="btn sm" onclick="clearAll()">Clear All</button>
+  </div>
+  <div class="ht no-print"><input id="hist-search" placeholder="Search by invoice no. or client…" oninput="renderHistory()"></div>
+  <div id="hist-list"></div>
+</section>
+
+</main>
+<script>
+const STATES=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli","Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
+["sState","bState"].forEach(id=>{const el=document.getElementById(id);STATES.forEach(s=>el.innerHTML+=`<option value="${s}">${s}</option>`)});
+function go(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById("page-"+p).classList.add("active");document.querySelectorAll(".nav-links a").forEach(a=>a.classList.remove("active"));document.getElementById("link-"+p)?.classList.add("active");if(p==="history")renderHistory();window.scrollTo({top:0,behavior:"smooth"})}
+let tT;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.className="toast show";clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("show"),2600)}
+function syncSig(){document.getElementById("sigName").textContent=document.getElementById("sName").value.trim()||"Supplier"}
+function autoTax(){const s=document.getElementById("sState").value,b=document.getElementById("bState").value;if(s&&b)document.getElementById("taxType").value=s===b?"intra":"inter";calc()}
+let rowNo=0;
+function addRow(){rowNo++;const tr=document.createElement("tr");tr.innerHTML=`<td class="sr">${rowNo}</td><td><input type="text" placeholder="Description" style="min-width:160px"></td><td><input type="text" placeholder="HSN/SAC" style="width:75px"></td><td><input type="number" class="qty" value="1" min="0" step="any" oninput="calc()" style="width:52px"></td><td><input type="number" class="rate" value="0" min="0" step="any" oninput="calc()" style="width:80px"></td><td><select class="gst" onchange="calc()" style="width:68px"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></td><td class="la line-total">0.00</td><td class="no-print"><button class="db" onclick="this.closest('tr').remove();refreshSr();calc()">✕</button></td>`;document.getElementById("rows").appendChild(tr);calc()}
+function refreshSr(){document.querySelectorAll("#rows tr").forEach((tr,i)=>tr.querySelector(".sr").textContent=i+1)}
+function calc(){const inter=document.getElementById("taxType").value==="inter";const gM={};let sub=0;document.querySelectorAll("#rows tr").forEach(row=>{const q=+row.querySelector(".qty").value||0,r=+row.querySelector(".rate").value||0,g=+row.querySelector(".gst").value||0,base=q*r,gst=base*(g/100);row.querySelector(".line-total").textContent=(base+gst).toFixed(2);sub+=base;if(!gM[g])gM[g]={taxable:0,gst:0};gM[g].taxable+=base;gM[g].gst+=gst});const taxT=Object.values(gM).reduce((a,v)=>a+v.gst,0);document.getElementById("taxable").textContent="₹"+sub.toFixed(2);document.getElementById("tax-rows").innerHTML=inter?`<div class="tr"><span>IGST</span><span>₹${taxT.toFixed(2)}</span></div>`:`<div class="tr"><span>CGST</span><span>₹${(taxT/2).toFixed(2)}</span></div><div class="tr"><span>SGST / UTGST</span><span>₹${(taxT/2).toFixed(2)}</span></div>`;const grand=sub+taxT;document.getElementById("grand").textContent="₹"+grand.toFixed(2);document.getElementById("words").textContent=toWords(Math.round(grand));buildGST(gM,inter)}
+function buildGST(gM,inter){const rates=Object.keys(gM).map(Number).sort((a,b)=>a-b);if(!rates.length){document.getElementById("gst-summary-table").innerHTML="";return}let h="<thead><tr><th>GST Rate</th><th>Taxable (₹)</th>"+(inter?"<th>IGST Rate</th><th>IGST (₹)</th>":"<th>CGST Rate</th><th>CGST (₹)</th><th>SGST Rate</th><th>SGST (₹)</th>")+"<th>Total Tax (₹)</th></tr></thead><tbody>";let tT=0,tG=0;rates.forEach(r=>{const v=gM[r];tT+=v.taxable;tG+=v.gst;h+=inter?`<tr><td>${r}%</td><td>${v.taxable.toFixed(2)}</td><td>${r}%</td><td>${v.gst.toFixed(2)}</td><td>${v.gst.toFixed(2)}</td></tr>`:`<tr><td>${r}%</td><td>${v.taxable.toFixed(2)}</td><td>${(r/2).toFixed(2)}%</td><td>${(v.gst/2).toFixed(2)}</td><td>${(r/2).toFixed(2)}%</td><td>${(v.gst/2).toFixed(2)}</td><td>${v.gst.toFixed(2)}</td></tr>`});h+=`</tbody><tfoot><tr><td><strong>Total</strong></td><td><strong>${tT.toFixed(2)}</strong></td>`+(inter?`<td></td><td><strong>${tG.toFixed(2)}</strong></td><td><strong>${tG.toFixed(2)}</strong></td>`:`<td></td><td><strong>${(tG/2).toFixed(2)}</strong></td><td></td><td><strong>${(tG/2).toFixed(2)}</strong></td><td><strong>${tG.toFixed(2)}</strong></td>`)+"</tr></tfoot>";document.getElementById("gst-summary-table").innerHTML=h}
+function saveAndPrint(){if(!document.querySelectorAll("#rows tr").length){alert("Add at least one item.");return}const h=JSON.parse(localStorage.getItem("inv")||"[]");h.unshift({id:Date.now(),num:document.getElementById("invNum").value||"DRAFT",client:document.getElementById("bName").value||"—",total:document.getElementById("grand").textContent,date:document.getElementById("invDate").value||""});localStorage.setItem("inv",JSON.stringify(h));window.print()}
+function saveBiz(){localStorage.setItem("biz",JSON.stringify({name:document.getElementById("sName").value,addr:document.getElementById("sAddr").value,gst:document.getElementById("sGST").value,state:document.getElementById("sState").value,bankName:document.getElementById("bankName").value,bankAcc:document.getElementById("bankAcc").value,bankIFSC:document.getElementById("bankIFSC").value,bankBranch:document.getElementById("bankBranch").value,bankType:document.getElementById("bankType").value}));toast("Business info saved!")}
+function loadBiz(){const d=JSON.parse(localStorage.getItem("biz")||"null");if(!d){toast("No saved info found.");return}["sName","sAddr","sGST","sState","bankName","bankAcc","bankIFSC","bankBranch","bankType"].forEach(id=>{if(d[id.replace(/[A-Z]/g,m=>"_"+m).replace(/^s_/,"").toLowerCase()]!==undefined||d[id])document.getElementById(id).value=d[id]||d[id.replace(/[A-Z]/g,m=>"_"+m).toLowerCase()]||""});document.getElementById("sName").value=d.name||"";document.getElementById("sAddr").value=d.addr||"";document.getElementById("sGST").value=d.gst||"";document.getElementById("sState").value=d.state||"";["bankName","bankAcc","bankIFSC","bankBranch","bankType"].forEach(k=>{if(d[k])document.getElementById(k).value=d[k]});syncSig();autoTax();toast("Business info loaded!")}
+function resetForm(){if(!confirm("Clear the form?"))return;["sName","sAddr","sGST","bName","bAddr","bGST","invNum","bankName","bankAcc","bankIFSC","bankBranch","bankType"].forEach(id=>document.getElementById(id).value="");document.getElementById("sState").value="";document.getElementById("bState").value="";document.getElementById("invDate").valueAsDate=new Date();document.getElementById("taxType").value="intra";document.getElementById("rows").innerHTML="";rowNo=0;syncSig();addRow()}
+function renderHistory(){const raw=JSON.parse(localStorage.getItem("inv")||"[]"),search=(document.getElementById("hist-search")?.value||"").toLowerCase(),list=raw.filter(i=>!search||(i.num+i.client).toLowerCase().includes(search));if(!list.length){document.getElementById("hist-list").innerHTML=`<p style="color:var(--f);margin-top:.5rem">No invoices found.</p>`;return}let html=`<table class="hi-t"><thead><tr><th>Invoice #</th><th>Client</th><th>Date</th><th>Amount</th><th></th></tr></thead><tbody>`;list.forEach(inv=>{const ri=raw.indexOf(inv);html+=`<tr><td class="hn">#${inv.num}</td><td>${inv.client}</td><td style="font-size:.81rem;color:var(--m)">${inv.date||"—"}</td><td class="ha">${inv.total}</td><td><button class="hd" onclick="deleteInv(${ri})">Delete</button></td></tr>`});document.getElementById("hist-list").innerHTML=html+"</tbody></table>"}
+function deleteInv(i){if(!confirm("Delete this invoice?"))return;const h=JSON.parse(localStorage.getItem("inv")||"[]");h.splice(i,1);localStorage.setItem("inv",JSON.stringify(h));renderHistory();toast("Invoice deleted.")}
+function clearAll(){if(!confirm("Clear all history?"))return;localStorage.removeItem("inv");renderHistory();toast("History cleared.")}
+function toWords(n){if(!n)return"Zero Rupees Only";const o=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"],t=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"],c=n=>n<20?o[n]+" ":n<100?t[~~(n/10)]+(n%10?" "+o[n%10]:"")+" ":o[~~(n/100)]+" Hundred "+c(n%100);let s="",r=n;if(r>=1e7){s+=c(~~(r/1e7))+"Crore ";r%=1e7}if(r>=1e5){s+=c(~~(r/1e5))+"Lakh ";r%=1e5}if(r>=1e3){s+=c(~~(r/1e3))+"Thousand ";r%=1e3}return(s+c(r)).trim()+" Rupees Only"}
+document.getElementById("invDate").valueAsDate=new Date();addRow();
+</script>
+</body>
+</html>
